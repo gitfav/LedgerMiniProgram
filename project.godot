@@ -1,0 +1,51 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="小账本"
+config/description="离线记账本：资金/信用账户、收支分类、还款转账、应收应付、周/月/年统计、SQLite 本地存储、JSON 备份。"
+config/version="2.4.0"
+run/main_scene="res://scenes/main.tscn"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="XiaoZhangBen"
+config/quit_on_go_back=false
+config/features=PackedStringArray("4.8", "Mobile")
+boot_splash/bg_color=Color(0.965, 0.957, 0.937, 1)
+boot_splash/show_image=false
+config/icon="res://assets/icon_src/icon_512.png"
+
+[autoload]
+
+App="*res://scripts/app.gd"
+
+[display]
+
+window/size/viewport_width=432
+window/size/viewport_height=900
+window/size/window_width_override=432
+window/size/window_height_override=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+window/softkeyboard/enabled=true
+window/softkeyboard/layout=2
+window/softkeyboard/height=260
+
+[dotnet]
+
+project/assembly_name="小账本"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.965, 0.957, 0.937, 1)

@@ -1,0 +1,48 @@
+# ── Godot cache / imports generated locally ──────────────────────────────────
+# Godot 4.x import cache; keep only the GDExtension registry so a fresh clone can
+# run the headless tests/export before the editor has ever been opened.
+.godot/*
+!.godot/extension_list.cfg
+*.tmp
+Thumbs.db
+desktop.ini
+
+# ── Local tooling, caches and build outputs ──────────────────────────────────
+.cache/
+.tooling/
+.agents/
+builds/
+*.idsig
+*.log
+
+# ── Secrets: never commit signing keys or the local export preset ────────────
+keystore/
+*.keystore
+*.jks
+export_presets.cfg
+# note: export_presets.example.cfg IS tracked as a safe template without secrets
+
+# ── Large raw font sources (runtime uses the baked .res files) ───────────────
+# To rebuild fonts: download the three regular fonts into assets/fonts/, then run
+# tools/build_font.gd (see README.md "字体与图标重建").
+assets/fonts/*.ttf
+assets/fonts/*.otf
+assets/fonts/*.ttf.import
+assets/fonts/*.otf.import
+
+# Docs images are only read by humans on GitHub, not by Godot at runtime.
+docs/*.import
+docs/screenshots/*.import
+
+# ── Trimmed godot-sqlite binaries (see README "依赖与平台") ──────────────────
+# The repo keeps only what is needed for Windows x86_64 development and
+# Android arm64 exports. Other platforms can restore the full addon from
+# https://github.com/2shady4u/godot-sqlite (v4.9) locally; they are ignored
+# here so they do not accidentally get committed.
+addons/godot-sqlite/bin/libgdsqlite.linux.*
+addons/godot-sqlite/bin/libgdsqlite.macos.*
+addons/godot-sqlite/bin/libgdsqlite.ios.*
+addons/godot-sqlite/bin/libgdsqlite.web.*
+addons/godot-sqlite/bin/libgdsqlite.android.*x86_64.so
+addons/godot-sqlite/bin/libgodot-cpp.ios.*
+addons/godot-sqlite/bin/~*
